@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Tiger Plus.com">
+  <title>Tiger Plus </title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --gold: #f4af18;
+      --gold-light: #ffcc4e;
+      --gold-dark: #b67800;
+      --white: #f8f8f8;
+      --text-muted: #b1b1b1;
+      --black: #080808;
+      --dark-gray: #141414;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--black);
+    }
+
+    body {
+      min-width: 280px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      color: var(--white);
+      font-family: "Cairo", Arial, sans-serif;
+      background:
+        radial-gradient(
+          circle at 50% 2%,
+          rgba(244, 175, 24, 0.18) 0%,
+          transparent 34%
+        ),
+        radial-gradient(
+          circle at 8% 96%,
+          rgba(244, 175, 24, 0.07) 0%,
+          transparent 25%
+        ),
+        radial-gradient(
+          circle at 95% 86%,
+          rgba(244, 175, 24, 0.06) 0%,
+          transparent 23%
+        ),
+        linear-gradient(145deg, #151515 0%, var(--black) 55%, #161005 100%);
+    }
+
+    .maintenance-page {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding:
+        max(22px, env(safe-area-inset-top))
+        max(18px, env(safe-area-inset-right))
+        max(22px, env(safe-area-inset-bottom))
+        max(18px, env(safe-area-inset-left));
+    }
+
+    .content {
+      width: min(100%, 760px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo-box {
+      width: min(100%, 590px);
+      position: relative;
+      margin-bottom: clamp(18px, 3vw, 30px);
+    }
+
+    .logo-box::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 13% 4%;
+      border-radius: 50%;
+      background: rgba(244, 175, 24, 0.18);
+      filter: blur(clamp(25px, 7vw, 60px));
+    }
+
+    .logo-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: min(45vh, 420px);
+      object-fit: contain;
+      border-radius: clamp(12px, 2vw, 20px);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.58);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .work-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 9px;
+      color: var(--gold-light);
+      font-size: clamp(12px, 1.8vw, 15px);
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .status-dot {
+      flex: 0 0 auto;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 0 rgba(244, 175, 24, 0.72);
+      animation: pulse 1.8s ease-out infinite;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+      color: var(--white);
+      font-size: clamp(25px, 4.2vw, 44px);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .description {
+      width: min(100%, 630px);
+      margin-bottom: clamp(17px, 3vw, 28px);
+      color: var(--text-muted);
+      font-size: clamp(13px, 2vw, 17px);
+      font-weight: 500;
+      line-height: 2;
+    }
+
+    .loader-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: clamp(22px, 3vw, 34px);
+      color: #dedede;
+      font-size: clamp(12px, 1.8vw, 15px);
+      font-weight: 600;
+    }
+
+    .loader {
+      width: clamp(54px, 8vw, 72px);
+      aspect-ratio: 1;
+      border: clamp(4px, 0.7vw, 6px) solid rgba(244, 175, 24, 0.18);
+      border-top-color: var(--gold);
+      border-right-color: var(--gold-light);
+      border-radius: 50%;
+      box-shadow: 0 0 28px rgba(244, 175, 24, 0.25);
+      animation: spin 0.85s linear infinite;
+    }
+
+    .footer-note {
+      width: min(100%, 600px);
+      padding-top: clamp(15px, 2.4vw, 22px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #777;
+      font-size: clamp(10px, 1.5vw, 13px);
+      font-weight: 500;
+      line-height: 1.8;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+      70% {
+        box-shadow: 0 0 0 13px rgba(244, 175, 24, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(244, 175, 24, 0);
+      }
+    }
+
+    /* الشاشات الصغيرة جداً */
+    @media (max-width: 360px) {
+      .maintenance-page {
+        padding: 18px 13px;
+      }
+
+      .logo-image {
+        max-height: 38vh;
+      }
+
+      .description {
+        line-height: 1.8;
+      }
+    }
+
+    /* الهواتف بالعرض أو الشاشات ذات الارتفاع المحدود */
+    @media (max-height: 650px) and (orientation: landscape) {
+      .maintenance-page {
+        padding-top: 15px;
+        padding-bottom: 15px;
+      }
+
+      .content {
+        width: min(100%, 900px);
+      }
+
+      .logo-box {
+        width: min(42vw, 320px);
+        margin-bottom: 10px;
+      }
+
+      .logo-image {
+        max-height: 42vh;
+      }
+
+      .description {
+        margin-bottom: 12px;
+        line-height: 1.7;
+      }
+
+      .loader-container {
+        flex-direction: row;
+        margin-bottom: 15px;
+      }
+
+      .loader {
+        width: 42px;
+      }
+
+      h1 {
+        font-size: clamp(22px, 3vw, 32px);
+      }
+    }
+
+    /* التابلت والشاشات المتوسطة */
+    @media (min-width: 768px) {
+      .maintenance-page {
+        padding: 40px;
+      }
+
+      .logo-box {
+        width: min(100%, 620px);
+      }
+    }
+
+    /* الشاشات الكبيرة */
+    @media (min-width: 1200px) {
+      .content {
+        width: min(100%, 820px);
+      }
+
+      .logo-box {
+        width: min(100%, 650px);
+      }
+    }
+
+    /* احترام إعدادات المستخدم لتقليل الحركة */
+    @media (prefers-reduced-motion: reduce) {
+      .loader,
+      .status-dot {
+        animation: none;
+      }
+
+      .status-dot {
+        box-shadow: 0 0 10px rgba(244, 175, 24, 0.75);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="maintenance-page">
+    <section class="content" aria-labelledby="maintenance-title">
+
+      <div class="logo-box">
+        <img
+          class="logo-image"
+          src="mm.jpg"
+          alt="شعار Tiger Plus"
+          width="640"
+          height="480"
+        >
+      </div>
+
+      <div class="work-status" aria-label="حالة الموقع: جاري العمل">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>جاري العمل على تطوير الموقع</span>
+      </div>
+
+      <h1 id="maintenance-title">الموقع الآن تحت الصيانة</h1>
+
+      <p class="description">
+        نعمل حالياً على تحسين خدمات Tiger Plus وتجهيز تجربة أفضل لكم.
+        سنعود قريباً، شكراً لصبركم وثقتكم.
+      </p>
+
+      <div class="loader-container" role="status" aria-live="polite">
+        <div class="loader" aria-hidden="true"></div>
+        <span>جاري تجهيز الموقع...</span>
+      </div>
+
+      <p class="footer-note">
+        © 2026 Tiger Plus — الجودة التي يمكنك الوثوق بها
+      </p>
+
+    </section>
+  </main>
+</body>
+</html>
